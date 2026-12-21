@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Máquina de batidos de proteína para gimnasios en Medellín | Shake’eo To Go</title>
-  <meta name="description" content="Instalamos máquinas que preparan batidos de proteína al instante en gimnasios de Medellín y Envigado. Tú pones el espacio; nosotros la llevamos, la cargamos y la limpiamos. Pago con QR Bre-B.">
+  <meta name="description" content="Instalamos máquinas que preparan batidos de proteína al instante en gimnasios de Medellín y Envigado. Tú pones el espacio; nosotros la llevamos, la cargamos y la limpiamos. 7 opciones de batido.">
   <link rel="canonical" href="https://shakeeotogo.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b0d0c">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Shake’eo To Go">
   <meta property="og:url" content="https://shakeeotogo.com/">
   <meta property="og:title" content="Shake’eo To Go · Batidos de proteína al instante en tu gimnasio">
-  <meta property="og:description" content="Máquinas de batidos de proteína recién hechos para gimnasios de Medellín y Envigado. Eliges, pagas con QR y se prepara frente a ti.">
+  <meta property="og:description" content="Máquinas de batidos de proteína recién hechos para gimnasios de Medellín y Envigado. Siete opciones, pago con tarjeta o QR y se prepara frente a ti.">
   <meta property="og:image" content="https://shakeeotogo.com/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
         ],
         "sameAs": ["https://www.instagram.com/shakeeotogo/"],
         "founder": { "@type": "Person", "name": "Julián Santiago Gómez Fuentes" },
-        "paymentAccepted": "QR Bre-B",
+        "paymentAccepted": "Tarjeta, QR Bre-B",
         "makesOffer": {
           "@type": "Offer",
           "itemOffered": {
@@ -116,7 +116,7 @@
         </div>
 
         <p class="hero__corner hero__corner--tl">Medellín<br>Envigado</p>
-        <p class="hero__corner hero__corner--tr">Agua fría o caliente<br>Pago con QR Bre-B</p>
+        <p class="hero__corner hero__corner--tr">Agua fría o caliente<br>Tarjeta o QR Bre-B</p>
 
         <div class="hero__foot">
           <p class="hero__lead">Batidos de proteína hechos al instante, en una máquina que vive dentro de tu gimnasio.</p>
@@ -144,12 +144,12 @@
         <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
         <ol class="steps__list">
           <li>
-            <strong>Eliges tu sabor</strong>
-            <span>En la pantalla táctil: chocolate, vainilla o fresa.</span>
+            <strong>Eliges tu batido</strong>
+            <span>Siete opciones en la pantalla táctil: proteínas, aminoácidos, creatina y pre-entreno.</span>
           </li>
           <li>
-            <strong>Pagas con QR</strong>
-            <span>Bre-B desde la app de tu banco. Si es tu primera vez, en el lobby te muestran el código.</span>
+            <strong>Pagas con tarjeta o QR</strong>
+            <span>Con tarjeta en el datáfono integrado o con QR Bre-B desde la app de tu banco.</span>
           </li>
           <li>
             <strong>Se prepara frente a ti</strong>
@@ -163,29 +163,63 @@
       </div>
     </section>
 
-    <!-- SABORES -->
-    <section class="flavors" id="sabores" aria-labelledby="flavors-title" data-flavor="chocolate">
+    <!-- MENÚ DE BATIDOS -->
+    <section class="flavors" id="sabores" aria-labelledby="flavors-title" data-flavor="clasico">
       <div class="flavors__head">
-        <h2 id="flavors-title" class="flavors__title">Tres sabores en la máquina</h2>
-        <div class="flavors__tabs" role="tablist" aria-label="Sabores">
-          <button role="tab" aria-selected="true" data-f="chocolate" id="tab-chocolate" aria-controls="panel-sabor">Chocolate</button>
-          <button role="tab" aria-selected="false" data-f="vainilla" id="tab-vainilla" aria-controls="panel-sabor" tabindex="-1">Vainilla</button>
-          <button role="tab" aria-selected="false" data-f="fresa" id="tab-fresa" aria-controls="panel-sabor" tabindex="-1">Fresa</button>
+        <h2 id="flavors-title" class="flavors__title">Siete opciones en la máquina</h2>
+        <p class="flavors__sub">Proteínas, aminoácidos, creatina y pre-entreno. Todo se prepara al momento frente a ti.</p>
+      </div>
+
+      <div class="flavors__body">
+        <div class="flavors__tabs" role="tablist" aria-label="Menú de batidos" aria-orientation="vertical">
+          <button role="tab" id="tab-clasico" aria-controls="panel-sabor" aria-selected="true" data-f="clasico" data-name="Clásico" data-type="Proteína whey" data-flavor-name="Chocolate" data-warn=""><i aria-hidden="true"></i><b>Clásico</b><span>Proteína whey · Chocolate</span></button>
+          <button role="tab" id="tab-vainilla" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="vainilla" data-name="Vainilla" data-type="Proteína whey" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Vainilla</b><span>Proteína whey · Vainilla</span></button>
+          <button role="tab" id="tab-premium" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="premium" data-name="Premium" data-type="Proteína ISO" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Premium</b><span>Proteína ISO · Vainilla</span></button>
+          <button role="tab" id="tab-volumen" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="volumen" data-name="Volumen" data-type="Proteína de volumen" data-flavor-name="Fresa" data-warn=""><i aria-hidden="true"></i><b>Volumen</b><span>Proteína de volumen · Fresa</span></button>
+          <button role="tab" id="tab-aminos" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="aminos" data-name="Aminos" data-type="Aminoácidos" data-flavor-name="Fruit punch" data-warn=""><i aria-hidden="true"></i><b>Aminos</b><span>Aminoácidos · Fruit punch</span></button>
+          <button role="tab" id="tab-creatina" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="creatina" data-name="Creatina" data-type="Creatina" data-flavor-name="Sin sabor" data-warn=""><i aria-hidden="true"></i><b>Creatina</b><span>Sin sabor</span></button>
+          <button role="tab" id="tab-preentreno" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="preentreno" data-name="Pre-entreno" data-type="Pre-entreno" data-flavor-name="Fruit punch" data-warn="Contiene cafeína · Solo +18"><i aria-hidden="true"></i><b>Pre-entreno</b><span>Fruit punch · Contiene cafeína</span></button>
+        </div>
+
+        <div class="flavors__stage" id="panel-sabor" role="tabpanel" aria-labelledby="tab-clasico">
+          <p class="flavors__word" aria-hidden="true">Clásico</p>
+          <svg class="cup" viewBox="0 0 300 440" aria-hidden="true">
+            <defs>
+              <clipPath id="cupClip"><path d="M58 104 L242 104 L218 404 Q216 420 200 420 L100 420 Q84 420 82 404 Z"/></clipPath>
+              <linearGradient id="liqShade" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+                <stop offset=".25" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".8" stop-color="#000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+              </linearGradient>
+              <linearGradient id="plastic" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+                <stop offset=".12" stop-color="#fff" stop-opacity=".05"/>
+                <stop offset=".85" stop-color="#fff" stop-opacity=".03"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+              </linearGradient>
+            </defs>
+            <ellipse class="cup__shadow" cx="150" cy="428" rx="92" ry="9"/>
+            <rect class="cup__straw" x="176" y="0" width="13" height="120" rx="5" transform="rotate(12 182 100)"/>
+            <g clip-path="url(#cupClip)">
+              <g class="cup__liquid">
+                <path class="cup__fill" d="M0 140 Q55 128 110 140 T220 140 T330 140 L330 440 L0 440 Z"/>
+                <rect x="40" y="120" width="220" height="320" fill="url(#liqShade)"/>
+              </g>
+            </g>
+            <path d="M58 104 L242 104 L218 404 Q216 420 200 420 L100 420 Q84 420 82 404 Z" fill="url(#plastic)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+            <path class="cup__band" d="M66 214 L234 214 L230 266 L70 266 Z"/>
+            <text class="cup__brand" x="150" y="252" text-anchor="middle">SHAKE’EO</text>
+            <path class="cup__lid" d="M50 92 Q50 82 60 82 L240 82 Q250 82 250 92 L250 104 L50 104 Z"/>
+            <path class="cup__dome" d="M84 82 Q90 52 150 50 Q210 52 216 82 Z"/>
+          </svg>
+          <div class="flavors__info" aria-live="polite">
+            <p class="flavors__type">Proteína whey</p>
+            <p class="flavors__flavor">Chocolate</p>
+            <p class="flavors__warn" hidden></p>
+          </div>
         </div>
       </div>
-
-      <div class="flavors__stage" id="panel-sabor" role="tabpanel" aria-labelledby="tab-chocolate">
-        <p class="flavors__word" aria-hidden="true">Chocolate</p>
-        <img class="flavors__glass is-on" data-f="chocolate" src="assets/img/sabor-chocolate.webp" alt="Batido de proteína de chocolate" width="708" height="900" loading="lazy">
-        <img class="flavors__glass" data-f="vainilla" src="assets/img/sabor-vainilla.webp" alt="Batido de proteína de vainilla" width="720" height="802" loading="lazy">
-        <img class="flavors__glass" data-f="fresa" src="assets/img/sabor-fresa.webp" alt="Batido de proteína de fresa" width="732" height="801" loading="lazy">
-        <p class="flavors__note">Proteína en polvo mezclada al momento con agua fría o caliente. Cada vaso sale recién hecho.</p>
-      </div>
-
-      <aside class="flavors__extra">
-        <img src="assets/img/amino-x.webp" alt="Tarro de Amino X sabor Fruit Punch" width="391" height="700" loading="lazy">
-        <p><strong>También en la máquina</strong>Aminoácidos Amino X, sabor Fruit Punch, para tomar durante el entreno.</p>
-      </aside>
     </section>
 
     <!-- DÓNDE -->
@@ -228,10 +262,6 @@
         <img src="assets/img/gym-render.webp" alt="Dos máquinas Shake’eo dentro de un gimnasio" width="1600" height="900" loading="lazy">
       </figure>
 
-      <blockquote class="quote">
-        <p>“Entrenando en varios gyms de Medellín siempre me pregunté por qué hay agua, hidratantes y café, pero nunca batidos de proteína al instante. Como no lo encontré, lo traje.”</p>
-        <footer>Julián, fundador de Shake’eo To Go</footer>
-      </blockquote>
     </section>
 
     <!-- PREGUNTAS -->
@@ -248,11 +278,11 @@
         </details>
         <details>
           <summary>¿Cómo se paga un batido?</summary>
-          <p>Con QR Bre-B desde la app de tu banco. Eliges el sabor en la pantalla, pagas y la máquina lo prepara frente a ti.</p>
+          <p>Con tarjeta en el datáfono integrado de la máquina o con QR Bre-B desde la app de tu banco. Eliges en la pantalla, pagas y la máquina lo prepara frente a ti.</p>
         </details>
         <details>
-          <summary>¿Qué sabores hay?</summary>
-          <p>Chocolate, vainilla y fresa, preparados con agua fría o caliente. También hay aminoácidos Amino X sabor Fruit Punch.</p>
+          <summary>¿Qué se puede pedir en la máquina?</summary>
+          <p>Siete opciones: Clásico (whey de chocolate), Vainilla (whey de vainilla), Premium (proteína ISO de vainilla), Volumen (proteína de volumen de fresa), Aminos (fruit punch), Creatina (sin sabor) y Pre-entreno (fruit punch, contiene cafeína, solo para mayores de 18).</p>
         </details>
         <details>
           <summary>¿Solo para gimnasios?</summary>

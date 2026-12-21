@@ -16,34 +16,46 @@
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
-  /* Sabores */
+  /* Menú de batidos: 7 opciones */
   const flavors = $('#sabores');
   const tabs = $$('[role="tab"]', flavors);
   const word = $('.flavors__word', flavors);
   const panel = $('#panel-sabor');
-  const names = { chocolate: 'Chocolate', vainilla: 'Vainilla', fresa: 'Fresa' };
-  const pick = (f, focus) => {
-    flavors.dataset.flavor = f;
+  const liquid = $('.cup__liquid', flavors);
+  const typeEl = $('.flavors__type', flavors);
+  const flavorEl = $('.flavors__flavor', flavors);
+  const warnEl = $('.flavors__warn', flavors);
+  const pick = (tab, focus) => {
+    const d = tab.dataset;
+    if (flavors.dataset.flavor === d.f) return;
+    flavors.dataset.flavor = d.f;
     tabs.forEach(t => {
-      const on = t.dataset.f === f;
+      const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
     });
-    $$('.flavors__glass', flavors).forEach(g => g.classList.toggle('is-on', g.dataset.f === f));
+    panel.setAttribute('aria-labelledby', tab.id);
+    if (focus) tab.focus();
+    if (matchMedia('(max-width:700px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    typeEl.textContent = d.type;
+    flavorEl.textContent = d.flavorName;
+    warnEl.textContent = d.warn;
+    warnEl.hidden = !d.warn;
     if (window.gsap && !reduce) {
-      gsap.fromTo(word, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'power3.out', onStart: () => { word.textContent = names[f]; } });
+      gsap.fromTo(word, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'power3.out', onStart: () => { word.textContent = d.name; } });
+      gsap.fromTo(liquid, { y: 260 }, { y: 0, duration: 1.1, ease: 'power2.out' });
     } else {
-      word.textContent = names[f];
+      word.textContent = d.name;
     }
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t.dataset.f));
+    t.addEventListener('click', () => pick(t));
     t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const k = e.key;
+      const d = (k === 'ArrowRight' || k === 'ArrowDown') ? 1 : (k === 'ArrowLeft' || k === 'ArrowUp') ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      pick(tabs[(i + d + tabs.length) % tabs.length].dataset.f, true);
+      pick(tabs[(i + d + tabs.length) % tabs.length], true);
     });
   });
 
@@ -147,6 +159,9 @@
       rx(-((e.clientY - r.top) / r.height - .5) * 6);
     });
   }
+
+  /* Superficie del batido: leve oleaje */
+  gsap.to('.cup__fill', { x: -30, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   /* PASOS: se enciende el paso que está en el centro */
   $$('.steps__list li').forEach(li => {
