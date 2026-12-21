@@ -1,8 +1,21 @@
+# Imágenes y fuentes: caché larga (si se reemplaza una imagen, cambiarle el nombre)
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-
+# CSS y JS: el navegador siempre confirma si hay versión nueva
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 # Direcciones del sitio anterior
 [[redirects]]
   from = "/productos.html"

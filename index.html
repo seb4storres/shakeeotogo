@@ -68,7 +68,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/maquina-frente.webp" imagesrcset="assets/img/maquina-frente-800.webp 415w, assets/img/maquina-frente.webp 726w" imagesizes="(max-width:700px) 50vh, 92vh" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -172,47 +172,24 @@
 
       <div class="flavors__body">
         <div class="flavors__tabs" role="tablist" aria-label="Menú de batidos" aria-orientation="vertical">
-          <button role="tab" id="tab-clasico" aria-controls="panel-sabor" aria-selected="true" data-f="clasico" data-name="Clásico" data-type="Proteína whey" data-flavor-name="Chocolate" data-warn=""><i aria-hidden="true"></i><b>Clásico</b><span>Proteína whey · Chocolate</span></button>
-          <button role="tab" id="tab-vainilla" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="vainilla" data-name="Vainilla" data-type="Proteína whey" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Vainilla</b><span>Proteína whey · Vainilla</span></button>
-          <button role="tab" id="tab-premium" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="premium" data-name="Premium" data-type="Proteína ISO" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Premium</b><span>Proteína ISO · Vainilla</span></button>
-          <button role="tab" id="tab-volumen" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="volumen" data-name="Volumen" data-type="Proteína de volumen" data-flavor-name="Fresa" data-warn=""><i aria-hidden="true"></i><b>Volumen</b><span>Proteína de volumen · Fresa</span></button>
-          <button role="tab" id="tab-aminos" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="aminos" data-name="Aminos" data-type="Aminoácidos" data-flavor-name="Fruit punch" data-warn=""><i aria-hidden="true"></i><b>Aminos</b><span>Aminoácidos · Fruit punch</span></button>
-          <button role="tab" id="tab-creatina" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="creatina" data-name="Creatina" data-type="Creatina" data-flavor-name="Sin sabor" data-warn=""><i aria-hidden="true"></i><b>Creatina</b><span>Sin sabor</span></button>
-          <button role="tab" id="tab-preentreno" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="preentreno" data-name="Pre-entreno" data-type="Pre-entreno" data-flavor-name="Fruit punch" data-warn="Contiene cafeína · Solo +18"><i aria-hidden="true"></i><b>Pre-entreno</b><span>Fruit punch · Contiene cafeína</span></button>
+          <button role="tab" id="tab-clasico" aria-controls="panel-sabor" aria-selected="true" data-f="clasico" data-name="Clásico" data-type="Proteína whey" data-flavor-name="Chocolate" data-warn=""><i aria-hidden="true"></i><b>Clásico</b> <span>Proteína whey · Chocolate</span></button>
+          <button role="tab" id="tab-vainilla" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="vainilla" data-name="Vainilla" data-type="Proteína whey" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Vainilla</b> <span>Proteína whey · Vainilla</span></button>
+          <button role="tab" id="tab-premium" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="premium" data-name="Premium" data-type="Proteína ISO" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Premium</b> <span>Proteína ISO · Vainilla</span></button>
+          <button role="tab" id="tab-volumen" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="volumen" data-name="Volumen" data-type="Proteína de volumen" data-flavor-name="Fresa" data-warn=""><i aria-hidden="true"></i><b>Volumen</b> <span>Proteína de volumen · Fresa</span></button>
+          <button role="tab" id="tab-aminos" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="aminos" data-name="Aminos" data-type="Aminoácidos" data-flavor-name="Fruit punch" data-warn=""><i aria-hidden="true"></i><b>Aminos</b> <span>Aminoácidos · Fruit punch</span></button>
+          <button role="tab" id="tab-creatina" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="creatina" data-name="Creatina" data-type="Creatina" data-flavor-name="Sin sabor" data-warn=""><i aria-hidden="true"></i><b>Creatina</b> <span>Sin sabor</span></button>
+          <button role="tab" id="tab-preentreno" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="preentreno" data-name="Pre-entreno" data-type="Pre-entreno" data-flavor-name="Fruit punch" data-warn="Contiene cafeína · Solo +18"><i aria-hidden="true"></i><b>Pre-entreno</b> <span>Fruit punch · Contiene cafeína</span></button>
         </div>
 
         <div class="flavors__stage" id="panel-sabor" role="tabpanel" aria-labelledby="tab-clasico">
           <p class="flavors__word" aria-hidden="true">Clásico</p>
-          <svg class="cup" viewBox="0 0 300 440" aria-hidden="true">
-            <defs>
-              <clipPath id="cupClip"><path d="M58 104 L242 104 L218 404 Q216 420 200 420 L100 420 Q84 420 82 404 Z"/></clipPath>
-              <linearGradient id="liqShade" x1="0" x2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
-                <stop offset=".25" stop-color="#fff" stop-opacity="0"/>
-                <stop offset=".8" stop-color="#000" stop-opacity="0"/>
-                <stop offset="1" stop-color="#000" stop-opacity=".22"/>
-              </linearGradient>
-              <linearGradient id="plastic" x1="0" x2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
-                <stop offset=".12" stop-color="#fff" stop-opacity=".05"/>
-                <stop offset=".85" stop-color="#fff" stop-opacity=".03"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
-              </linearGradient>
-            </defs>
-            <ellipse class="cup__shadow" cx="150" cy="428" rx="92" ry="9"/>
-            <rect class="cup__straw" x="176" y="0" width="13" height="120" rx="5" transform="rotate(12 182 100)"/>
-            <g clip-path="url(#cupClip)">
-              <g class="cup__liquid">
-                <path class="cup__fill" d="M0 140 Q55 128 110 140 T220 140 T330 140 L330 440 L0 440 Z"/>
-                <rect x="40" y="120" width="220" height="320" fill="url(#liqShade)"/>
-              </g>
-            </g>
-            <path d="M58 104 L242 104 L218 404 Q216 420 200 420 L100 420 Q84 420 82 404 Z" fill="url(#plastic)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
-            <path class="cup__band" d="M66 214 L234 214 L230 266 L70 266 Z"/>
-            <text class="cup__brand" x="150" y="252" text-anchor="middle">SHAKE’EO</text>
-            <path class="cup__lid" d="M50 92 Q50 82 60 82 L240 82 Q250 82 250 92 L250 104 L50 104 Z"/>
-            <path class="cup__dome" d="M84 82 Q90 52 150 50 Q210 52 216 82 Z"/>
-          </svg>
+          <img class="flavors__glass is-on" data-f="clasico" src="assets/img/batido-clasico.webp" alt="Batido Clásico de proteína whey sabor chocolate" width="677" height="860" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="vainilla" src="assets/img/batido-vainilla.webp" alt="Batido de proteína whey sabor vainilla" width="720" height="802" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="premium" src="assets/img/batido-premium.webp" alt="Batido Premium de proteína ISO sabor vainilla" width="720" height="802" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="volumen" src="assets/img/batido-volumen.webp" alt="Batido de proteína de volumen sabor fresa" width="732" height="801" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="aminos" src="assets/img/batido-aminos.webp" alt="Bebida de aminoácidos sabor fruit punch" width="732" height="801" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="creatina" src="assets/img/batido-creatina.webp" alt="Bebida de creatina sin sabor" width="720" height="802" loading="lazy" decoding="async">
+          <img class="flavors__glass" data-f="preentreno" src="assets/img/batido-preentreno.webp" alt="Pre-entreno sabor fruit punch" width="732" height="801" loading="lazy" decoding="async">
           <div class="flavors__info" aria-live="polite">
             <p class="flavors__type">Proteína whey</p>
             <p class="flavors__flavor">Chocolate</p>
@@ -252,10 +229,10 @@
       </div>
 
       <ul class="gyms__list">
-        <li><b>La llevamos</b><span>Del camión a tu sede, desempacada y ubicada.</span></li>
-        <li><b>La conectamos</b><span>Solo necesita un enchufe y wifi.</span></li>
-        <li><b>La cargamos</b><span>Recargamos proteína, vasos e insumos.</span></li>
-        <li><b>La limpiamos</b><span>Mantenimiento periódico para que cada batido salga como debe.</span></li>
+        <li><b>La llevamos</b> <span>Del camión a tu sede, desempacada y ubicada.</span></li>
+        <li><b>La conectamos</b> <span>Solo necesita un enchufe y wifi.</span></li>
+        <li><b>La cargamos</b> <span>Recargamos proteína, vasos e insumos.</span></li>
+        <li><b>La limpiamos</b> <span>Mantenimiento periódico para que cada batido salga como debe.</span></li>
       </ul>
 
       <figure class="gyms__render">
@@ -349,9 +326,9 @@
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="assets/js/gsap.min.js" defer></script>
-  <script src="assets/js/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/gsap.min.js?v=4" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js?v=4" defer></script>
+  <script src="assets/js/lenis.min.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

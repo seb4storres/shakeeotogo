@@ -21,7 +21,7 @@
   const tabs = $$('[role="tab"]', flavors);
   const word = $('.flavors__word', flavors);
   const panel = $('#panel-sabor');
-  const liquid = $('.cup__liquid', flavors);
+  const glasses = $$('.flavors__glass', flavors);
   const typeEl = $('.flavors__type', flavors);
   const flavorEl = $('.flavors__flavor', flavors);
   const warnEl = $('.flavors__warn', flavors);
@@ -37,13 +37,13 @@
     panel.setAttribute('aria-labelledby', tab.id);
     if (focus) tab.focus();
     if (matchMedia('(max-width:700px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    glasses.forEach(g => g.classList.toggle('is-on', g.dataset.f === d.f));
     typeEl.textContent = d.type;
     flavorEl.textContent = d.flavorName;
     warnEl.textContent = d.warn;
     warnEl.hidden = !d.warn;
     if (window.gsap && !reduce) {
       gsap.fromTo(word, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'power3.out', onStart: () => { word.textContent = d.name; } });
-      gsap.fromTo(liquid, { y: 260 }, { y: 0, duration: 1.1, ease: 'power2.out' });
     } else {
       word.textContent = d.name;
     }
@@ -58,6 +58,12 @@
       pick(tabs[(i + d + tabs.length) % tabs.length], true);
     });
   });
+
+  // Precarga las fotos de los batidos cuando la sección se acerca
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { glasses.forEach(g => { g.loading = 'eager'; }); io.disconnect(); } }, { rootMargin: '600px' });
+    io.observe(flavors);
+  }
 
   /* Formulario (mismo destino que el sitio anterior) */
   const form = $('#contactForm');
@@ -125,10 +131,10 @@
   gsap.set('.hero__line', { xPercent: -50, x: 0 });
 
   // Entrada
-  gsap.from('.hero__line--a', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'power4.out', delay: .1 });
-  gsap.from('.hero__line--b', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'power4.out', delay: .22 });
+  // Entrada solo con movimiento: el texto nunca queda oculto si la animación no corre
+  gsap.from('.hero__line--a', { yPercent: 12, duration: 1.2, ease: 'power4.out', delay: .05 });
+  gsap.from('.hero__line--b', { yPercent: 16, duration: 1.2, ease: 'power4.out', delay: .15 });
   gsap.from(machine, { y: 60, duration: 1.4, ease: 'power3.out', delay: .1 });
-  gsap.from('.hero__corner, .hero__foot', { opacity: 0, duration: 1, delay: .9 });
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
@@ -159,9 +165,6 @@
       rx(-((e.clientY - r.top) / r.height - .5) * 6);
     });
   }
-
-  /* Superficie del batido: leve oleaje */
-  gsap.to('.cup__fill', { x: -30, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   /* PASOS: se enciende el paso que está en el centro */
   $$('.steps__list li').forEach(li => {
