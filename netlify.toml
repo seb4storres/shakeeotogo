@@ -1,0 +1,26 @@
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Direcciones del sitio anterior
+[[redirects]]
+  from = "/productos.html"
+  to = "/#sabores"
+  status = 301
+[[redirects]]
+  from = "/maquina.html"
+  to = "/#como-funciona"
+  status = 301
+[[redirects]]
+  from = "/contacto.html"
+  to = "/#contacto"
+  status = 301
+[[redirects]]
+  from = "/terminosyCondiciones.html"
+  to = "/terminos.html"
+  status = 301
+[[redirects]]
+  from = "/politicaTratamientoDeDatos.html"
+  to = "/privacidad.html"
+  status = 301
