@@ -16,45 +16,15 @@
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
-  /* Secuencias de cuadros: giro de la máquina y del vaso */
-  const small = matchMedia('(max-width:700px)').matches;
-  const sequence = (count, url) => {
-    const frames = [];
-    return {
-      count,
-      load(done) {
-        if (frames.length) return;
-        for (let i = 0; i < count; i++) {
-          const im = new Image();
-          im.decoding = 'async';
-          im.onload = () => { im.ok = true; if (done && frames.every(f => f.ok)) done(); };
-          im.src = url(i);
-          frames.push(im);
-        }
-      },
-      ready: () => frames.length > 0 && frames.every(f => f.ok),
-      draw(canvas, i) {
-        const im = frames[Math.max(0, Math.min(count - 1, Math.round(i)))];
-        if (!im || !im.ok || canvas.current === im) return;
-        if (canvas.width !== im.naturalWidth) { canvas.width = im.naturalWidth; canvas.height = im.naturalHeight; }
-        const c = canvas.getContext('2d');
-        c.clearRect(0, 0, canvas.width, canvas.height);
-        c.drawImage(im, 0, 0);
-        canvas.current = im;
-      }
+  /* Giros en WebGL (gl3d.js). Si el navegador no puede, queda la foto fija. */
+  const spinner = (canvas, make) => {
+    const s = { value: 0, set(v) { s.value = v; if (s.draw) s.draw(v); } };
+    s.load = () => {
+      if (s.asked || !window.Giro) return;
+      s.asked = true;
+      make(canvas).then(draw => { if (draw) { s.draw = draw; draw(s.value); } });
     };
-  };
-  const pad = n => String(n).padStart(2, '0');
-  // En celular se usa uno de cada dos cuadros del vaso
-  const cupStep = small ? 2 : 1;
-  const cupSeq = sequence(40 / cupStep, i => `assets/img/vaso/giro/s${pad(i * cupStep)}.webp`);
-  // turn: 0 = de frente, 1 = una vuelta completa
-  const turnCup = (vaso, turn) => {
-    const t = ((turn % 1) + 1) % 1;
-    const i = Math.round(t * cupSeq.count) % cupSeq.count;
-    const on = i !== 0 && cupSeq.ready();
-    if (on) cupSeq.draw(vaso.querySelector('.vaso__spin'), i);
-    vaso.classList.toggle('is-spinning', on);
+    return s;
   };
 
   /* Menú de batidos: 10 opciones */
@@ -63,6 +33,7 @@
   const goals = $$('.flavors__goals button', flavors);
   const word = $('.flavors__word', flavors);
   const vaso = $('#vaso');
+  const vasoGiro = spinner($('.vaso__spin', vaso), c => Giro.vaso(c));
   const splashes = $$('.flavors__splash img', flavors);
   const drinks = $$('.vaso__drink', vaso);
   const powder = $('.flavors__powder', flavors);
@@ -75,7 +46,7 @@
     const box = word.parentElement;
     word.style.fontSize = '100px';
     const w = word.firstElementChild.getBoundingClientRect().width;
-    const size = Math.min(box.clientWidth / w * 100, box.clientHeight * .5);
+    const size = Math.min(box.clientWidth * .95 / w * 100, box.clientHeight * .5);
     word.style.fontSize = `${size}px`;
   };
   const setWord = tab => {
@@ -155,7 +126,7 @@
   const spinCup = () => {
     gsap.killTweensOf([spin, vaso]);
     spin.t = 0;
-    gsap.to(spin, { t: 1, duration: 1.05, ease: 'power2.inOut', onUpdate: () => turnCup(vaso, spin.t), onComplete: () => turnCup(vaso, 0) });
+    gsap.to(spin, { t: 1, duration: 1.05, ease: 'power2.inOut', onUpdate: () => vasoGiro.set(spin.t) });
     gsap.timeline()
       .to(vaso, { yPercent: -7, rotation: -5, duration: .4, ease: 'power2.out' })
       .to(vaso, { yPercent: 4, rotation: 0, duration: .75, ease: 'back.out(1.6)' });
@@ -232,7 +203,7 @@
     const io = new IntersectionObserver(([en]) => {
       if (!en.isIntersecting) return;
       [...splashes, ...drinks].forEach(g => { g.loading = 'eager'; });
-      if (motion) cupSeq.load();
+      if (motion) vasoGiro.load();
       io.disconnect();
     }, { rootMargin: '900px' });
     io.observe(flavors);
@@ -304,6 +275,18 @@
     [$('#contacto'), flavors].forEach(el => waIo.observe(el));
   }
 
+  /* Pasos: se enciende el paso que está en el centro y la imagen cambia con él */
+  const steps = $$('.steps__list li');
+  const shots = $$('.steps__shot');
+  const setStep = n => {
+    steps.forEach((li, i) => li.classList.toggle('is-on', i === n));
+    shots.forEach((f, i) => f.classList.toggle('is-on', i <= n));
+  };
+  if ('IntersectionObserver' in window) {
+    const line = new IntersectionObserver(list => list.forEach(en => { if (en.isIntersecting) setStep(steps.indexOf(en.target)); }), { rootMargin: matchMedia('(max-width:1000px)').matches ? '-74% 0px -25% 0px' : '-62% 0px -37% 0px' });
+    steps.forEach(li => line.observe(li));
+  }
+
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -328,18 +311,13 @@
   const giro = $('.m--giro');
   const cup = $('.hero__cup');
   const burst = $('.hero__burst');
-  const GIRO = 24;
-  const mobileSet = $('.m--still').getBoundingClientRect().height * (devicePixelRatio || 1) < 900;
-  const machineSeq = sequence(GIRO, i => `assets/img/${mobileSet ? 'giro-s' : 'giro'}/m${pad(i)}.webp`);
+  const machineGiro = spinner(giro, c => Giro.maquina(c));
+  const cupGiro = spinner($('.vaso__spin', cup), c => Giro.vaso(c));
   const st = { giro: 0, cup: -.5 };
-  const drawGiro = () => {
-    if (!machineSeq.ready()) return;
-    machineSeq.draw(giro, st.giro * (GIRO - 1));
-    machine.classList.add('has-giro');
-  };
-  // Los cuadros se piden después de mostrar lo principal
-  const loadFrames = () => { machineSeq.load(drawGiro); cupSeq.load(() => turnCup(cup, st.cup)); };
-  if (document.readyState === 'complete') loadFrames(); else window.addEventListener('load', loadFrames);
+  cupGiro.set(st.cup);
+  // Se piden después de mostrar lo principal
+  const loadGiros = () => { machineGiro.load(); cupGiro.load(); };
+  if (document.readyState === 'complete') loadGiros(); else window.addEventListener('load', loadGiros);
 
   gsap.set(machine, { xPercent: -50, x: 0 });
   gsap.set('.hero__line', { xPercent: -50, x: 0 });
@@ -364,17 +342,17 @@
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true }
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .9, invalidateOnRefresh: true }
   });
   tl.to('.hero__line--a', { xPercent: -95, duration: .32 }, 0)
     .to('.hero__line--b', { xPercent: -5, duration: .32 }, 0)
     .to('.hero__line', { opacity: 0, duration: .1 }, .26)
     .to('.hero__corner, .hero__foot', { opacity: 0, y: -20, duration: .1 }, 0)
-    .to(st, { giro: 1, duration: .28, onUpdate: drawGiro }, 0)
+    .to(st, { giro: 1, duration: .28, onUpdate: () => machineGiro.set(st.giro) }, 0)
     .fromTo(cup, { opacity: 0 }, { opacity: 1, duration: .03 }, .28)
     .fromTo(cup, { x: () => slot('x'), y: () => slot('y'), scale: slotScale }, { x: 0, y: 0, scale: 1, duration: .27, ease: 'power2.inOut' }, .31)
     .fromTo(cup, { rotation: 0 }, { rotation: 9, duration: .27, ease: 'power1.inOut' }, .31)
-    .to(st, { cup: 0, duration: .3, ease: 'power1.out', onUpdate: () => turnCup(cup, st.cup) }, .31)
+    .to(st, { cup: 0, duration: .3, ease: 'power1.out', onUpdate: () => cupGiro.set(st.cup) }, .31)
     .to(machine, { scale: .86, opacity: 0, duration: .16 }, .37)
     .fromTo('.hero__splash', { scale: .2, rotation: -50 }, { scale: 1, rotation: 0, duration: .24, ease: 'power2.out' }, .43)
     .fromTo('.hero__splash', { opacity: 0 }, { opacity: 1, duration: .05 }, .43)
@@ -399,15 +377,6 @@
   ScrollTrigger.create({
     trigger: flavors, start: 'top 45%', once: true,
     onEnter: () => { showSplash(current.dataset.base, true); spinCup(); countUp(panelOf(current)); }
-  });
-
-  /* PASOS: se enciende el paso que está en el centro */
-  $$('.steps__list li').forEach(li => {
-    ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', toggleClass: 'is-on' });
-  });
-  gsap.to('.steps__photo--b', {
-    yPercent: -14, ease: 'none',
-    scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'bottom top', scrub: true }
   });
 
   /* DÓNDE: las fotos se acercan con el scroll */

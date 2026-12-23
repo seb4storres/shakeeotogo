@@ -13,10 +13,11 @@ En `index.html`, sección `#donde`, copiar una línea `<li>` de la lista `where_
 ## Menú de batidos
 Cada opción tiene un botón en `flavors__tabs` y una ficha `article.ficha` con el mismo nombre (`tab-…` y `panel-…`). `data-base` define color, bebida y salpicadura (`assets/img/vaso/`); `data-goal` define en qué filtros aparece.
 
-## Animaciones por cuadros
-- `assets/img/giro/` y `giro-s/` (celular): 24 cuadros del giro de la máquina.
-- `assets/img/vaso/giro/`: 40 cuadros de una vuelta del vaso.
-Se renderizaron en Blender a partir de las fotos de la máquina y del vaso del brochure.
+## Giro de la máquina y del vaso
+`assets/js/gl3d.js` dibuja los dos giros en WebGL con el ángulo exacto del scroll, sin cuadros intermedios.
+- Máquina: 7 renders en `assets/img/giro/` proyectados sobre una caja simple.
+- Vaso: `luz-clara`, `luz-oscura` y `etiqueta` en `assets/img/vaso/`. Para cambiar el diseño del vaso basta con `etiqueta.webp` (y `vaso.webp`, la foto fija).
+- Sin WebGL 2 o con movimiento reducido se ve la imagen fija.
 
 ## Formulario de contacto
 Envía a la misma Google Apps Script del sitio anterior (`ENDPOINT` en `assets/js/main.js`), con los campos `nombre`, `email`, `telefono` y `razon`. El espacio y el modelo de negocio elegido se agregan dentro de `razon`.

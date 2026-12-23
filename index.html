@@ -67,8 +67,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/giro/m00.webp" imagesrcset="assets/img/giro-s/m00.webp 400w, assets/img/giro/m00.webp 726w" imagesizes="(max-width:700px) 26vh, 48vh" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="preload" as="image" href="assets/img/giro/m00.webp" imagesrcset="assets/img/giro/m00-400.webp 400w, assets/img/giro/m00.webp 726w" imagesizes="(max-width:700px) 26vh, 48vh" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -108,7 +108,7 @@
 
         <div class="hero__machine" aria-hidden="true">
           <div class="hero__float">
-            <img class="m m--still" src="assets/img/giro/m00.webp" srcset="assets/img/giro-s/m00.webp 400w, assets/img/giro/m00.webp 726w" sizes="(max-width:700px) 26vh, 48vh" alt="" width="726" height="1400" fetchpriority="high">
+            <img class="m m--still" src="assets/img/giro/m00.webp" srcset="assets/img/giro/m00-400.webp 400w, assets/img/giro/m00.webp 726w" sizes="(max-width:700px) 26vh, 48vh" alt="" width="726" height="1400" fetchpriority="high">
             <canvas class="m m--giro" width="726" height="1400"></canvas>
           </div>
           <span class="hero__shadow"></span>
@@ -141,17 +141,15 @@
     <!-- CÓMO FUNCIONA -->
     <section class="steps" id="como-funciona" aria-labelledby="steps-title">
       <div class="steps__media">
-        <figure class="steps__photo">
-          <img src="assets/img/dentro-maquina.webp" alt="Interior de la máquina Shake’eo: depósitos de proteína, dosificador y mezclador" width="720" height="1280" loading="lazy">
-        </figure>
-        <figure class="steps__photo steps__photo--b">
-          <img src="assets/img/nexos-batido.webp" alt="Un cliente de Nexos Fit prueba su batido junto a la máquina" width="900" height="833" loading="lazy">
-        </figure>
+        <img class="steps__shot is-on" src="assets/img/pasos/elige.webp" alt="Una persona elige su batido en la pantalla táctil de la máquina" width="1080" height="1260" loading="lazy" decoding="async">
+        <img class="steps__shot" src="assets/img/pasos/paga.webp" alt="Pago con tarjeta o con código QR desde el celular" width="1000" height="1200" loading="lazy" decoding="async">
+        <img class="steps__shot steps__shot--dentro" src="assets/img/dentro-maquina.webp" alt="Interior de la máquina: depósitos de producto, dosificador y mezclador" width="720" height="1280" loading="lazy" decoding="async">
+        <img class="steps__shot" src="assets/img/pasos/sigue.webp" alt="Tres batidos servidos en vasos de Shake’eo dentro de un gimnasio" width="1120" height="1090" loading="lazy" decoding="async">
       </div>
       <div class="steps__text">
         <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
         <ol class="steps__list">
-          <li>
+          <li class="is-on">
             <strong>Eliges tu batido</strong>
             <span>Diez opciones en la pantalla táctil: proteínas, aminoácidos, creatina, pre-entreno y combos.</span>
           </li>
@@ -522,9 +520,10 @@
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="assets/js/gsap.min.js?v=5" defer></script>
-  <script src="assets/js/ScrollTrigger.min.js?v=5" defer></script>
-  <script src="assets/js/lenis.min.js?v=5" defer></script>
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/gsap.min.js?v=6" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js?v=6" defer></script>
+  <script src="assets/js/lenis.min.js?v=6" defer></script>
+  <script src="assets/js/gl3d.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
