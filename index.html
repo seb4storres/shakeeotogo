@@ -68,7 +68,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/giro/m00.webp" imagesrcset="assets/img/giro/m00-400.webp 400w, assets/img/giro/m00.webp 726w" imagesizes="(max-width:700px) 26vh, 48vh" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -140,30 +140,45 @@
 
     <!-- CÓMO FUNCIONA -->
     <section class="steps" id="como-funciona" aria-labelledby="steps-title">
-      <div class="steps__media">
-        <img class="steps__shot is-on" src="assets/img/pasos/elige.webp" alt="Una persona elige su batido en la pantalla táctil de la máquina" width="1080" height="1260" loading="lazy" decoding="async">
-        <img class="steps__shot" src="assets/img/pasos/paga.webp" alt="Pago con tarjeta o con código QR desde el celular" width="1000" height="1200" loading="lazy" decoding="async">
-        <img class="steps__shot steps__shot--dentro" src="assets/img/dentro-maquina.webp" alt="Interior de la máquina: depósitos de producto, dosificador y mezclador" width="720" height="1280" loading="lazy" decoding="async">
-        <img class="steps__shot" src="assets/img/pasos/sigue.webp" alt="Tres batidos servidos en vasos de Shake’eo dentro de un gimnasio" width="1120" height="1090" loading="lazy" decoding="async">
-      </div>
-      <div class="steps__text">
-        <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
+      <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
+      <div class="steps__track">
         <ol class="steps__list">
           <li class="is-on">
-            <strong>Eliges tu batido</strong>
-            <span>Diez opciones en la pantalla táctil: proteínas, aminoácidos, creatina, pre-entreno y combos.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/elige.webp" alt="Una persona elige su batido en la pantalla táctil de la máquina" width="1080" height="1260" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Eliges tu batido</strong>
+              <div><span>Diez opciones en la pantalla táctil: proteínas, aminoácidos, creatina, pre-entreno y combos.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Pagas con tarjeta o QR</strong>
-            <span>Con tarjeta en el datáfono integrado o con QR Bre-B desde la app de tu banco.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/paga-2.webp" alt="Pago con tarjeta o con código QR desde el celular" width="1300" height="1300" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Pagas con tarjeta o QR</strong>
+              <div><span>Con tarjeta en el datáfono integrado o con QR Bre-B desde la app de tu banco.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Se prepara frente a ti</strong>
-            <span>Agua fría, la porción exacta y mezcla automática.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/mezcla.webp" alt="Batido de chocolate recién mezclado en el vaso de Shake’eo" width="1300" height="1300" loading="lazy" decoding="async">
+              <video class="steps__video" src="assets/video/mezcla.mp4" width="820" height="820" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="steps__copy">
+              <strong>Se prepara frente a ti</strong>
+              <div><span>Agua fría, la porción exacta y mezcla automática.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Y sigues</strong>
-            <span>Recibes el vaso listo. Sin shaker que lavar y sin hacer fila.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/listo.webp" alt="Batido listo junto a unas mancuernas" width="1300" height="1300" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Y sigues</strong>
+              <div><span>Recibes el vaso listo. Sin shaker que lavar y sin hacer fila.</span></div>
+            </div>
           </li>
         </ol>
       </div>
@@ -520,10 +535,10 @@
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="assets/js/gsap.min.js?v=6" defer></script>
-  <script src="assets/js/ScrollTrigger.min.js?v=6" defer></script>
-  <script src="assets/js/lenis.min.js?v=6" defer></script>
-  <script src="assets/js/gl3d.js?v=6" defer></script>
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/gsap.min.js?v=7" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js?v=7" defer></script>
+  <script src="assets/js/lenis.min.js?v=7" defer></script>
+  <script src="assets/js/gl3d.js?v=7" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

@@ -275,16 +275,37 @@
     [$('#contacto'), flavors].forEach(el => waIo.observe(el));
   }
 
-  /* Pasos: se enciende el paso que está en el centro y la imagen cambia con él */
-  const steps = $$('.steps__list li');
-  const shots = $$('.steps__shot');
-  const setStep = n => {
-    steps.forEach((li, i) => li.classList.toggle('is-on', i === n));
-    shots.forEach((f, i) => f.classList.toggle('is-on', i <= n));
+  /* Pasos: escenario fijo; el scroll cambia de paso y el tercero reproduce la mezcla */
+  const steps = $('.steps');
+  const track = $('.steps__track');
+  const items = $$('.steps__list li');
+  const mix = $('.steps__video');
+  const STARTS = [0, .22, .45, .78];
+  let step = -1;
+  const playMix = () => {
+    mix.currentTime = 0;
+    const p = mix.play();
+    if (p) p.catch(() => {}); // sin permiso para reproducir queda la foto del vaso listo
   };
-  if ('IntersectionObserver' in window) {
-    const line = new IntersectionObserver(list => list.forEach(en => { if (en.isIntersecting) setStep(steps.indexOf(en.target)); }), { rootMargin: matchMedia('(max-width:1000px)').matches ? '-74% 0px -25% 0px' : '-62% 0px -37% 0px' });
-    steps.forEach(li => line.observe(li));
+  const setStep = n => {
+    if (n === step) return;
+    step = n;
+    items.forEach((li, i) => { li.classList.toggle('is-on', i === n); li.classList.toggle('is-in', i <= n); });
+    if (n === 2) playMix(); else mix.pause();
+  };
+  const readStep = () => {
+    const r = track.getBoundingClientRect();
+    if (r.top > innerHeight * 2 || r.bottom < 0) return;
+    if (mix.preload === 'none') { mix.preload = 'auto'; mix.load(); }
+    const p = -r.top / (r.height - innerHeight);
+    setStep(STARTS.reduce((n, s, i) => (p >= s ? i : n), 0));
+  };
+  if (!reduce && innerHeight >= 480) {
+    steps.classList.add('is-pin');
+    items[0].classList.add('is-in');
+    mix.addEventListener('playing', () => mix.classList.add('is-playing'));
+    addEventListener('scroll', readStep, { passive: true });
+    readStep();
   }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
