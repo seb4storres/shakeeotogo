@@ -16,54 +16,218 @@
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
-  /* Menú de batidos: 7 opciones */
+  /* Giros en WebGL (gl3d.js). Si el navegador no puede, queda la foto fija. */
+  const spinner = (canvas, make) => {
+    const s = { value: 0, set(v) { s.value = v; if (s.draw) s.draw(v); } };
+    s.load = () => {
+      if (s.asked || !window.Giro) return;
+      s.asked = true;
+      make(canvas).then(draw => { if (draw) { s.draw = draw; draw(s.value); } });
+    };
+    return s;
+  };
+
+  /* Menú de batidos: 10 opciones */
   const flavors = $('#sabores');
   const tabs = $$('[role="tab"]', flavors);
+  const goals = $$('.flavors__goals button', flavors);
   const word = $('.flavors__word', flavors);
-  const panel = $('#panel-sabor');
-  const glasses = $$('.flavors__glass', flavors);
-  const typeEl = $('.flavors__type', flavors);
-  const flavorEl = $('.flavors__flavor', flavors);
-  const warnEl = $('.flavors__warn', flavors);
+  const vaso = $('#vaso');
+  const vasoGiro = spinner($('.vaso__spin', vaso), c => Giro.vaso(c));
+  const splashes = $$('.flavors__splash img', flavors);
+  const drinks = $$('.vaso__drink', vaso);
+  const powder = $('.flavors__powder', flavors);
+  const panelOf = tab => document.getElementById(tab.getAttribute('aria-controls'));
+  const motion = window.gsap && !reduce;
+  let current = tabs[0];
+
+  // La palabra de atrás ocupa el ancho del escenario sin meterse en las columnas de texto
+  const fitWord = () => {
+    const box = word.parentElement;
+    word.style.fontSize = '100px';
+    const w = word.firstElementChild.getBoundingClientRect().width;
+    const size = Math.min(box.clientWidth * .95 / w * 100, box.clientHeight * .5);
+    word.style.fontSize = `${size}px`;
+  };
+  const setWord = tab => {
+    const [name, plus] = $('b', tab).textContent.split(' + ');
+    word.firstElementChild.textContent = plus ? `${name} +C` : name;
+    fitWord();
+  };
+  setWord(current);
+  window.addEventListener('resize', fitWord);
+  if (document.fonts) document.fonts.ready.then(fitWord);
+
+  // Los números de nutrición suben desde cero; el valor real siempre queda en el HTML
+  const countUp = panel => $$('[data-n]', panel).forEach(el => {
+    const end = parseFloat(el.dataset.n.replace(',', '.'));
+    const dec = (el.dataset.n.split(',')[1] || '').length;
+    const o = { v: 0 };
+    gsap.killTweensOf(el);
+    gsap.to(o, {
+      v: end, duration: .9, ease: 'power2.out',
+      onUpdate: () => { el.textContent = o.v.toFixed(dec).replace('.', ','); },
+      onComplete: () => { el.textContent = el.dataset.n; }
+    });
+  });
+
+  // Creatina en polvo cayendo dentro del vaso (solo en combos)
+  let powderRun = 0;
+  const pour = () => {
+    const run = ++powderRun;
+    const r = powder.getBoundingClientRect();
+    const k = Math.min(devicePixelRatio || 1, 2);
+    const W = powder.width = r.width * k;
+    const H = powder.height = r.height * k;
+    const c = powder.getContext('2d');
+    const floor = H * .2;
+    const grains = Array.from({ length: 260 }, () => ({
+      t: Math.random() * .75, x: W * (.5 + (Math.random() + Math.random() - 1) * .07),
+      vx: (Math.random() - .5) * W * .05, s: (Math.random() * 1.6 + .7) * k
+    }));
+    const t0 = performance.now();
+    const step = now => {
+      if (run !== powderRun) return;
+      const t = (now - t0) / 1000;
+      c.clearRect(0, 0, W, H);
+      if (t > 1.5) return;
+      c.fillStyle = '#fff';
+      grains.forEach(g => {
+        const q = t - g.t;
+        if (q < 0) return;
+        const y = -H * .02 + H * .25 * q + H * .9 * q * q;
+        if (y > floor) return;
+        c.globalAlpha = .92;
+        c.beginPath();
+        c.arc(g.x + g.vx * q * 2, y, g.s, 0, 7);
+        c.fill();
+      });
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const showSplash = (base, animate) => {
+    splashes.forEach(im => {
+      const on = im.dataset.b === base;
+      const was = im.classList.contains('is-on');
+      im.classList.toggle('is-on', on);
+      if (!motion) return;
+      if (on && animate) {
+        gsap.killTweensOf(im);
+        gsap.fromTo(im, { scale: .35, rotation: -38, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 1.05, ease: 'back.out(1.25)', delay: .16 });
+      } else if (!on && was) {
+        gsap.killTweensOf(im);
+        gsap.to(im, { scale: 1.12, rotation: 14, opacity: 0, duration: .32, ease: 'power2.in' });
+      }
+    });
+  };
+  const spin = { t: 0 };
+  const spinCup = () => {
+    gsap.killTweensOf([spin, vaso]);
+    spin.t = 0;
+    gsap.to(spin, { t: 1, duration: 1.05, ease: 'power2.inOut', onUpdate: () => vasoGiro.set(spin.t) });
+    gsap.timeline()
+      .to(vaso, { yPercent: -7, rotation: -5, duration: .4, ease: 'power2.out' })
+      .to(vaso, { yPercent: 4, rotation: 0, duration: .75, ease: 'back.out(1.6)' });
+  };
+
+  // En celular las filas se deslizan: deja a la vista el botón elegido
+  const center = el => {
+    const row = el.parentElement;
+    if (row.scrollWidth <= row.clientWidth) return;
+    const r = el.getBoundingClientRect();
+    const w = row.getBoundingClientRect();
+    row.scrollBy({ left: r.left + r.width / 2 - w.left - w.width / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   const pick = (tab, focus) => {
-    const d = tab.dataset;
-    if (flavors.dataset.flavor === d.f) return;
-    flavors.dataset.flavor = d.f;
+    if (focus) tab.focus();
+    if (tab === current) return;
+    const base = tab.dataset.base;
+    const changed = base !== current.dataset.base;
+    current = tab;
+    flavors.dataset.flavor = base;
     tabs.forEach(t => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
+      panelOf(t).hidden = !on;
     });
-    panel.setAttribute('aria-labelledby', tab.id);
-    if (focus) tab.focus();
-    if (matchMedia('(max-width:700px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    glasses.forEach(g => g.classList.toggle('is-on', g.dataset.f === d.f));
-    typeEl.textContent = d.type;
-    flavorEl.textContent = d.flavorName;
-    warnEl.textContent = d.warn;
-    warnEl.hidden = !d.warn;
-    if (window.gsap && !reduce) {
-      gsap.fromTo(word, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'power3.out', onStart: () => { word.textContent = d.name; } });
-    } else {
-      word.textContent = d.name;
-    }
+    center(tab);
+    drinks.forEach(d => d.classList.toggle('is-on', d.dataset.b === base));
+    setWord(tab);
+    showSplash(base, changed || motion);
+    powderRun++;
+    powder.getContext('2d').clearRect(0, 0, powder.width, powder.height);
+    if (!motion) return;
+    gsap.fromTo(word, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'power3.out' });
+    spinCup();
+    countUp(panelOf(tab));
+    if (tab.dataset.f.includes('-creatina')) gsap.delayedCall(.75, () => { if (current === tab) pour(); });
   };
-  tabs.forEach((t, i) => {
+  const visible = () => tabs.filter(t => !t.hidden);
+  const move = (d, focus) => {
+    const v = visible();
+    pick(v[(v.indexOf(current) + d + v.length) % v.length], focus);
+  };
+  tabs.forEach(t => {
     t.addEventListener('click', () => pick(t));
     t.addEventListener('keydown', e => {
-      const k = e.key;
-      const d = (k === 'ArrowRight' || k === 'ArrowDown') ? 1 : (k === 'ArrowLeft' || k === 'ArrowUp') ? -1 : 0;
+      const d = /^Arrow(Right|Down)$/.test(e.key) ? 1 : /^Arrow(Left|Up)$/.test(e.key) ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      pick(tabs[(i + d + tabs.length) % tabs.length], true);
+      move(d, true);
     });
   });
+  goals.forEach(g => g.addEventListener('click', () => {
+    goals.forEach(o => o.setAttribute('aria-pressed', String(o === g)));
+    const goal = g.dataset.goal;
+    tabs.forEach(t => { t.hidden = goal !== 'todos' && !t.dataset.goal.split(' ').includes(goal); });
+    center(g);
+    if (current.hidden) pick(visible()[0]); else center(current);
+  }));
 
-  // Precarga las fotos de los batidos cuando la sección se acerca
+  // Deslizar el vaso con el dedo cambia de batido
+  const stage = $('.flavors__stage', flavors);
+  let x0 = null;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  stage.addEventListener('pointerup', e => {
+    if (x0 !== null && Math.abs(e.clientX - x0) > 40) move(e.clientX < x0 ? 1 : -1);
+    x0 = null;
+  });
+  stage.addEventListener('pointercancel', () => { x0 = null; });
+
+  // Precarga vasos y salpicaduras cuando la sección se acerca
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { glasses.forEach(g => { g.loading = 'eager'; }); io.disconnect(); } }, { rootMargin: '600px' });
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      [...splashes, ...drinks].forEach(g => { g.loading = 'eager'; });
+      if (motion) vasoGiro.load();
+      io.disconnect();
+    }, { rootMargin: '900px' });
     io.observe(flavors);
   }
+
+  /* Modelos de negocio */
+  const modelos = $$('.modelo');
+  modelos.forEach(m => $('.modelo__btn', m).addEventListener('click', () => {
+    const open = !m.classList.contains('is-open');
+    modelos.forEach(o => {
+      const on = o === m && open;
+      o.classList.toggle('is-open', on);
+      $('.modelo__btn', o).setAttribute('aria-expanded', String(on));
+    });
+    if (window.ScrollTrigger && !reduce) setTimeout(() => ScrollTrigger.refresh(), 650);
+  }));
+  $$('[data-modelo]').forEach(a => a.addEventListener('click', () => {
+    $('#modelo').value = a.dataset.modelo;
+    const r = $('#razon');
+    if (!r.value.trim() || r.dataset.auto === r.value) {
+      r.value = `Me interesa el modelo de ${a.dataset.modelo.toLowerCase()} para mi espacio.`;
+      r.dataset.auto = r.value;
+    }
+  }));
 
   /* Formulario (mismo destino que el sitio anterior) */
   const form = $('#contactForm');
@@ -86,6 +250,9 @@
     const espacio = (data.get('espacio') || '').toString().trim();
     if (espacio) data.set('razon', `Espacio: ${espacio}\n\n${data.get('razon')}`);
     data.delete('espacio');
+    const modelo = data.get('modelo');
+    if (modelo) data.set('razon', `Modelo: ${modelo}\n${data.get('razon')}`);
+    data.delete('modelo');
     try {
       await fetch(ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' });
       msg.textContent = '¡Gracias! Recibimos tu solicitud y te escribimos pronto.';
@@ -97,11 +264,48 @@
     }
   });
 
-  /* Barra de WhatsApp: se oculta cuando ya estás en contacto */
+  /* Barra de WhatsApp: se oculta en contacto y en el menú, para no tapar el vaso */
   const wa = $('.wa-bar');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => wa.classList.toggle('is-hidden', en.isIntersecting), { threshold: .2 })
-      .observe($('#contacto'));
+    const over = new Set();
+    const waIo = new IntersectionObserver(list => {
+      list.forEach(en => over[en.isIntersecting ? 'add' : 'delete'](en.target));
+      wa.classList.toggle('is-hidden', over.size > 0);
+    }, { rootMargin: '-35% 0px -35% 0px' });
+    [$('#contacto'), flavors].forEach(el => waIo.observe(el));
+  }
+
+  /* Pasos: escenario fijo; el scroll cambia de paso y el tercero reproduce la mezcla */
+  const steps = $('.steps');
+  const track = $('.steps__track');
+  const items = $$('.steps__list li');
+  const mix = $('.steps__video');
+  const STARTS = [0, .22, .45, .78];
+  let step = -1;
+  const playMix = () => {
+    mix.currentTime = 0;
+    const p = mix.play();
+    if (p) p.catch(() => {}); // sin permiso para reproducir queda la foto del vaso listo
+  };
+  const setStep = n => {
+    if (n === step) return;
+    step = n;
+    items.forEach((li, i) => { li.classList.toggle('is-on', i === n); li.classList.toggle('is-in', i <= n); });
+    if (n === 2) playMix(); else mix.pause();
+  };
+  const readStep = () => {
+    const r = track.getBoundingClientRect();
+    if (r.top > innerHeight * 2 || r.bottom < 0) return;
+    if (mix.preload === 'none') { mix.preload = 'auto'; mix.load(); }
+    const p = -r.top / (r.height - innerHeight);
+    setStep(STARTS.reduce((n, s, i) => (p >= s ? i : n), 0));
+  };
+  if (!reduce && innerHeight >= 480) {
+    steps.classList.add('is-pin');
+    items[0].classList.add('is-in');
+    mix.addEventListener('playing', () => mix.classList.add('is-playing'));
+    addEventListener('scroll', readStep, { passive: true });
+    readStep();
   }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
@@ -123,36 +327,60 @@
     }));
   }
 
-  /* HERO: la máquina gira y el titular se abre (la única pieza grande con movimiento) */
+  /* HERO: la máquina gira, entrega el vaso y el batido explota detrás */
   const machine = $('.hero__machine');
-  const front = $('.m--front');
-  const side = $('.m--side');
+  const giro = $('.m--giro');
+  const cup = $('.hero__cup');
+  const burst = $('.hero__burst');
+  const machineGiro = spinner(giro, c => Giro.maquina(c));
+  const cupGiro = spinner($('.vaso__spin', cup), c => Giro.vaso(c));
+  const st = { giro: 0, cup: -.5 };
+  cupGiro.set(st.cup);
+  // Se piden después de mostrar lo principal
+  const loadGiros = () => { machineGiro.load(); cupGiro.load(); };
+  if (document.readyState === 'complete') loadGiros(); else window.addEventListener('load', loadGiros);
+
   gsap.set(machine, { xPercent: -50, x: 0 });
   gsap.set('.hero__line', { xPercent: -50, x: 0 });
+  gsap.set(burst, { visibility: 'visible' });
 
-  // Entrada
+  // Posición de la ventana donde la máquina entrega el vaso, en el último cuadro del giro
+  const SLOT = { x: .309, y: .474 };
+  const slot = axis => {
+    const c = cup.offsetParent;
+    const sx = machine.offsetLeft - machine.offsetWidth / 2 + machine.offsetWidth * SLOT.x;
+    const sy = machine.offsetTop + machine.offsetHeight * SLOT.y;
+    return axis === 'x'
+      ? sx - (c.offsetLeft + cup.offsetLeft + cup.offsetWidth / 2)
+      : sy - (c.offsetTop + cup.offsetTop + cup.offsetHeight / 2);
+  };
+  const slotScale = () => machine.offsetHeight * .098 / cup.offsetHeight;
+
   // Entrada solo con movimiento: el texto nunca queda oculto si la animación no corre
   gsap.from('.hero__line--a', { yPercent: 12, duration: 1.2, ease: 'power4.out', delay: .05 });
   gsap.from('.hero__line--b', { yPercent: 16, duration: 1.2, ease: 'power4.out', delay: .15 });
-  gsap.from(machine, { y: 60, duration: 1.4, ease: 'power3.out', delay: .1 });
+  gsap.from('.hero__float', { y: 60, duration: 1.4, ease: 'power3.out', delay: .1 });
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .6 }
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .9, invalidateOnRefresh: true }
   });
-  tl.to('.hero__line--a', { xPercent: -95, duration: .5 }, 0)
-    .to('.hero__line--b', { xPercent: -5, duration: .5 }, 0)
-    .to('.hero__line', { opacity: 0, duration: .14 }, .36)
-    .to('.hero__corner, .hero__foot', { opacity: 0, y: -20, duration: .18 }, 0)
-    .to(front, { rotationY: -32, duration: .42 }, 0)
-    .to(machine, { scale: 1.06, duration: .5 }, 0)
-    .fromTo(side, { rotationY: 26 }, { rotationY: 0, duration: .32 }, .3)
-    .to(front, { opacity: 0, duration: .1 }, .34)
-    .to(side, { opacity: 1, duration: .1 }, .33)
-    .to('.hero__sheen', { opacity: 0, duration: .05 }, .3)
-    .fromTo('.hero__after span:first-child', { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .3 }, .5)
-    .fromTo('.hero__after span:last-child', { xPercent: 30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .3 }, .58)
-    .to(machine, { scale: 1, duration: .35 }, .6);
+  tl.to('.hero__line--a', { xPercent: -95, duration: .32 }, 0)
+    .to('.hero__line--b', { xPercent: -5, duration: .32 }, 0)
+    .to('.hero__line', { opacity: 0, duration: .1 }, .26)
+    .to('.hero__corner, .hero__foot', { opacity: 0, y: -20, duration: .1 }, 0)
+    .to(st, { giro: 1, duration: .28, onUpdate: () => machineGiro.set(st.giro) }, 0)
+    .fromTo(cup, { opacity: 0 }, { opacity: 1, duration: .03 }, .28)
+    .fromTo(cup, { x: () => slot('x'), y: () => slot('y'), scale: slotScale }, { x: 0, y: 0, scale: 1, duration: .27, ease: 'power2.inOut' }, .31)
+    .fromTo(cup, { rotation: 0 }, { rotation: 9, duration: .27, ease: 'power1.inOut' }, .31)
+    .to(st, { cup: 0, duration: .3, ease: 'power1.out', onUpdate: () => cupGiro.set(st.cup) }, .31)
+    .to(machine, { scale: .86, opacity: 0, duration: .16 }, .37)
+    .fromTo('.hero__splash', { scale: .2, rotation: -50 }, { scale: 1, rotation: 0, duration: .24, ease: 'power2.out' }, .43)
+    .fromTo('.hero__splash', { opacity: 0 }, { opacity: 1, duration: .05 }, .43)
+    .fromTo('.hero__after span:first-child', { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .18 }, .47)
+    .fromTo('.hero__after span:last-child', { xPercent: 30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .18 }, .53)
+    .to('.hero__splash', { scale: 1.07, rotation: 5, duration: .3 }, .7)
+    .to(cup, { rotation: 4, y: () => -cup.offsetHeight * .03, duration: .3 }, .7);
 
   // Inclinación sutil con el mouse (solo escritorio)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -166,13 +394,10 @@
     });
   }
 
-  /* PASOS: se enciende el paso que está en el centro */
-  $$('.steps__list li').forEach(li => {
-    ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', toggleClass: 'is-on' });
-  });
-  gsap.to('.steps__photo--b', {
-    yPercent: -14, ease: 'none',
-    scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'bottom top', scrub: true }
+  /* SABORES: el batido se arma al llegar */
+  ScrollTrigger.create({
+    trigger: flavors, start: 'top 45%', once: true,
+    onEnter: () => { showSplash(current.dataset.base, true); spinCup(); countUp(panelOf(current)); }
   });
 
   /* DÓNDE: las fotos se acercan con el scroll */

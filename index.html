@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Máquina de batidos de proteína para gimnasios en Medellín | Shake’eo To Go</title>
-  <meta name="description" content="Instalamos máquinas que preparan batidos de proteína al instante en gimnasios de Medellín y Envigado. Tú pones el espacio; nosotros la llevamos, la cargamos y la limpiamos. 7 opciones de batido.">
+  <meta name="description" content="Instalamos máquinas que preparan batidos de proteína al instante en gimnasios de Medellín y Envigado. Tres modelos: la operamos nosotros, la operas tú o usas su pantalla para anunciar. 10 opciones de batido.">
   <link rel="canonical" href="https://shakeeotogo.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b0d0c">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Shake’eo To Go">
   <meta property="og:url" content="https://shakeeotogo.com/">
   <meta property="og:title" content="Shake’eo To Go · Batidos de proteína al instante en tu gimnasio">
-  <meta property="og:description" content="Máquinas de batidos de proteína recién hechos para gimnasios de Medellín y Envigado. Siete opciones, pago con tarjeta o QR y se prepara frente a ti.">
+  <meta property="og:description" content="Máquinas de batidos de proteína recién hechos para gimnasios de Medellín y Envigado. Diez opciones, pago con tarjeta o QR y se prepara frente a ti.">
   <meta property="og:image" content="https://shakeeotogo.com/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -67,8 +67,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/maquina-frente.webp" imagesrcset="assets/img/maquina-frente-800.webp 415w, assets/img/maquina-frente.webp 726w" imagesizes="(max-width:700px) 50vh, 92vh" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4">
+  <link rel="preload" as="image" href="assets/img/giro/m00.webp" imagesrcset="assets/img/giro/m00-400.webp 400w, assets/img/giro/m00.webp 726w" imagesizes="(max-width:700px) 26vh, 48vh" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -108,15 +108,14 @@
 
         <div class="hero__machine" aria-hidden="true">
           <div class="hero__float">
-            <img class="m m--front" src="assets/img/maquina-frente.webp" srcset="assets/img/maquina-frente-800.webp 415w, assets/img/maquina-frente.webp 726w" sizes="(max-width:700px) 50vh, 92vh" alt="" width="726" height="1400" fetchpriority="high">
-            <img class="m m--side" src="assets/img/maquina-34.webp" srcset="assets/img/maquina-34-800.webp 452w, assets/img/maquina-34.webp 791w" sizes="(max-width:700px) 50vh, 92vh" alt="" width="791" height="1400" loading="eager">
-            <span class="hero__sheen"></span>
+            <img class="m m--still" src="assets/img/giro/m00.webp" srcset="assets/img/giro/m00-400.webp 400w, assets/img/giro/m00.webp 726w" sizes="(max-width:700px) 26vh, 48vh" alt="" width="726" height="1400" fetchpriority="high">
+            <canvas class="m m--giro" width="726" height="1400"></canvas>
           </div>
           <span class="hero__shadow"></span>
         </div>
 
         <p class="hero__corner hero__corner--tl">Medellín<br>Envigado</p>
-        <p class="hero__corner hero__corner--tr">Agua fría o caliente<br>Tarjeta o QR Bre-B</p>
+        <p class="hero__corner hero__corner--tr">Diez opciones<br>Tarjeta o QR Bre-B</p>
 
         <div class="hero__foot">
           <p class="hero__lead">Batidos de proteína hechos al instante, en una máquina que vive dentro de tu gimnasio.</p>
@@ -127,76 +126,240 @@
         </div>
 
         <p class="hero__after" aria-hidden="true"><span>Sin shaker.</span> <span>Sin filas.</span></p>
+
+        <div class="hero__burst" aria-hidden="true">
+          <img class="hero__splash" src="assets/img/vaso/salpicadura-trio.webp" alt="" width="1400" height="1050" decoding="async" fetchpriority="low">
+          <div class="vaso hero__cup">
+            <img class="vaso__cup" src="assets/img/vaso/vaso.webp" alt="" width="800" height="1000" decoding="async" fetchpriority="low">
+            <canvas class="vaso__spin" width="576" height="720"></canvas>
+            <img class="vaso__drink is-on" src="assets/img/vaso/bebida-clasico.webp" alt="" width="800" height="1000" decoding="async" fetchpriority="low">
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- CÓMO FUNCIONA -->
     <section class="steps" id="como-funciona" aria-labelledby="steps-title">
-      <div class="steps__media">
-        <figure class="steps__photo">
-          <img src="assets/img/dentro-maquina.webp" alt="Interior de la máquina Shake’eo: depósitos de proteína, dosificador y mezclador" width="720" height="1280" loading="lazy">
-        </figure>
-        <figure class="steps__photo steps__photo--b">
-          <img src="assets/img/nexos-batido.webp" alt="Un cliente de Nexos Fit prueba su batido junto a la máquina" width="900" height="833" loading="lazy">
-        </figure>
-      </div>
-      <div class="steps__text">
-        <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
+      <h2 class="steps__title" id="steps-title">Tu batido, en cuatro pasos y sin preparar nada.</h2>
+      <div class="steps__track">
         <ol class="steps__list">
-          <li>
-            <strong>Eliges tu batido</strong>
-            <span>Siete opciones en la pantalla táctil: proteínas, aminoácidos, creatina y pre-entreno.</span>
+          <li class="is-on">
+            <div class="steps__fig">
+              <img src="assets/img/pasos/elige.webp" alt="Una persona elige su batido en la pantalla táctil de la máquina" width="1080" height="1260" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Eliges tu batido</strong>
+              <div><span>Diez opciones en la pantalla táctil: proteínas, aminoácidos, creatina, pre-entreno y combos.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Pagas con tarjeta o QR</strong>
-            <span>Con tarjeta en el datáfono integrado o con QR Bre-B desde la app de tu banco.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/paga-2.webp" alt="Pago con tarjeta o con código QR desde el celular" width="1300" height="1300" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Pagas con tarjeta o QR</strong>
+              <div><span>Con tarjeta en el datáfono integrado o con QR Bre-B desde la app de tu banco.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Se prepara frente a ti</strong>
-            <span>Agua fría o caliente, la porción exacta de proteína y mezcla automática.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/mezcla.webp" alt="Batido de chocolate recién mezclado en el vaso de Shake’eo" width="1300" height="1300" loading="lazy" decoding="async">
+              <video class="steps__video" src="assets/video/mezcla.mp4" width="820" height="820" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="steps__copy">
+              <strong>Se prepara frente a ti</strong>
+              <div><span>Agua fría, la porción exacta y mezcla automática.</span></div>
+            </div>
           </li>
           <li>
-            <strong>Y sigues</strong>
-            <span>Recibes el vaso listo. Sin shaker que lavar y sin hacer fila.</span>
+            <div class="steps__fig">
+              <img src="assets/img/pasos/listo.webp" alt="Batido listo junto a unas mancuernas" width="1300" height="1300" loading="lazy" decoding="async">
+            </div>
+            <div class="steps__copy">
+              <strong>Y sigues</strong>
+              <div><span>Recibes el vaso listo. Sin shaker que lavar y sin hacer fila.</span></div>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- MENÚ DE BATIDOS -->
+    <!-- MENÚ DE BATIDOS: 10 opciones -->
     <section class="flavors" id="sabores" aria-labelledby="flavors-title" data-flavor="clasico">
       <div class="flavors__head">
-        <h2 id="flavors-title" class="flavors__title">Siete opciones en la máquina</h2>
-        <p class="flavors__sub">Proteínas, aminoácidos, creatina y pre-entreno. Todo se prepara al momento frente a ti.</p>
+        <h2 id="flavors-title" class="flavors__title">Diez opciones en la máquina</h2>
+        <div class="flavors__goals" role="group" aria-label="Filtrar por objetivo"><button type="button" data-goal="todos" aria-pressed="true">Todos</button><button type="button" data-goal="musculo" aria-pressed="false">Ganar músculo</button><button type="button" data-goal="peso" aria-pressed="false">Subir de peso</button><button type="button" data-goal="energia" aria-pressed="false">Energía</button><button type="button" data-goal="rendimiento" aria-pressed="false">Rendimiento</button><button type="button" data-goal="refrescar" aria-pressed="false">Refrescarme</button></div>
       </div>
 
       <div class="flavors__body">
-        <div class="flavors__tabs" role="tablist" aria-label="Menú de batidos" aria-orientation="vertical">
-          <button role="tab" id="tab-clasico" aria-controls="panel-sabor" aria-selected="true" data-f="clasico" data-name="Clásico" data-type="Proteína whey" data-flavor-name="Chocolate" data-warn=""><i aria-hidden="true"></i><b>Clásico</b> <span>Proteína whey · Chocolate</span></button>
-          <button role="tab" id="tab-vainilla" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="vainilla" data-name="Vainilla" data-type="Proteína whey" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Vainilla</b> <span>Proteína whey · Vainilla</span></button>
-          <button role="tab" id="tab-premium" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="premium" data-name="Premium" data-type="Proteína ISO" data-flavor-name="Vainilla" data-warn=""><i aria-hidden="true"></i><b>Premium</b> <span>Proteína ISO · Vainilla</span></button>
-          <button role="tab" id="tab-volumen" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="volumen" data-name="Volumen" data-type="Proteína de volumen" data-flavor-name="Fresa" data-warn=""><i aria-hidden="true"></i><b>Volumen</b> <span>Proteína de volumen · Fresa</span></button>
-          <button role="tab" id="tab-aminos" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="aminos" data-name="Aminos" data-type="Aminoácidos" data-flavor-name="Fruit punch" data-warn=""><i aria-hidden="true"></i><b>Aminos</b> <span>Aminoácidos · Fruit punch</span></button>
-          <button role="tab" id="tab-creatina" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="creatina" data-name="Creatina" data-type="Creatina" data-flavor-name="Sin sabor" data-warn=""><i aria-hidden="true"></i><b>Creatina</b> <span>Sin sabor</span></button>
-          <button role="tab" id="tab-preentreno" aria-controls="panel-sabor" aria-selected="false" tabindex="-1" data-f="preentreno" data-name="Pre-entreno" data-type="Pre-entreno" data-flavor-name="Fruit punch" data-warn="Contiene cafeína · Solo +18"><i aria-hidden="true"></i><b>Pre-entreno</b> <span>Fruit punch · Contiene cafeína</span></button>
+        <div class="flavors__tabs" role="tablist" aria-label="Menú de batidos">
+          <button role="tab" id="tab-clasico" aria-controls="panel-clasico" aria-selected="true" data-f="clasico" data-base="clasico" data-goal="musculo"><i aria-hidden="true"></i><b>Clásico</b> <span>Chocolate</span></button>
+          <button role="tab" id="tab-vainilla" aria-controls="panel-vainilla" aria-selected="false" tabindex="-1" data-f="vainilla" data-base="vainilla" data-goal="musculo"><i aria-hidden="true"></i><b>Vainilla</b> <span>Vainilla</span></button>
+          <button role="tab" id="tab-premium" aria-controls="panel-premium" aria-selected="false" tabindex="-1" data-f="premium" data-base="premium" data-goal="musculo"><i aria-hidden="true"></i><b>Premium</b> <span>Vainilla</span></button>
+          <button role="tab" id="tab-volumen" aria-controls="panel-volumen" aria-selected="false" tabindex="-1" data-f="volumen" data-base="volumen" data-goal="peso"><i aria-hidden="true"></i><b>Volumen</b> <span>Fresa</span></button>
+          <button role="tab" id="tab-aminos" aria-controls="panel-aminos" aria-selected="false" tabindex="-1" data-f="aminos" data-base="aminos" data-goal="refrescar"><i aria-hidden="true"></i><b>Aminos</b> <span>Fruit punch</span></button>
+          <button role="tab" id="tab-creatina" aria-controls="panel-creatina" aria-selected="false" tabindex="-1" data-f="creatina" data-base="creatina" data-goal="rendimiento"><i aria-hidden="true"></i><b>Creatina</b> <span>Sin sabor</span></button>
+          <button role="tab" id="tab-clasico-creatina" aria-controls="panel-clasico-creatina" aria-selected="false" tabindex="-1" data-f="clasico-creatina" data-base="clasico" data-goal="musculo rendimiento"><i aria-hidden="true"></i><b>Clásico <em>+ Creatina</em></b> <span>Chocolate</span></button>
+          <button role="tab" id="tab-premium-creatina" aria-controls="panel-premium-creatina" aria-selected="false" tabindex="-1" data-f="premium-creatina" data-base="premium" data-goal="musculo rendimiento"><i aria-hidden="true"></i><b>Premium <em>+ Creatina</em></b> <span>Vainilla</span></button>
+          <button role="tab" id="tab-preentreno" aria-controls="panel-preentreno" aria-selected="false" tabindex="-1" data-f="preentreno" data-base="preentreno" data-goal="energia"><i aria-hidden="true"></i><b>Pre-entreno</b> <span>Fruit punch</span></button>
+          <button role="tab" id="tab-preentreno-creatina" aria-controls="panel-preentreno-creatina" aria-selected="false" tabindex="-1" data-f="preentreno-creatina" data-base="preentreno" data-goal="energia rendimiento"><i aria-hidden="true"></i><b>Pre-entreno <em>+ Creatina</em></b> <span>Fruit punch</span></button>
         </div>
 
-        <div class="flavors__stage" id="panel-sabor" role="tabpanel" aria-labelledby="tab-clasico">
-          <p class="flavors__word" aria-hidden="true">Clásico</p>
-          <img class="flavors__glass is-on" data-f="clasico" src="assets/img/batido-clasico.webp" alt="Batido Clásico de proteína whey sabor chocolate" width="677" height="860" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="vainilla" src="assets/img/batido-vainilla.webp" alt="Batido de proteína whey sabor vainilla" width="720" height="802" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="premium" src="assets/img/batido-premium.webp" alt="Batido Premium de proteína ISO sabor vainilla" width="720" height="802" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="volumen" src="assets/img/batido-volumen.webp" alt="Batido de proteína de volumen sabor fresa" width="732" height="801" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="aminos" src="assets/img/batido-aminos.webp" alt="Bebida de aminoácidos sabor fruit punch" width="732" height="801" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="creatina" src="assets/img/batido-creatina.webp" alt="Bebida de creatina sin sabor" width="720" height="802" loading="lazy" decoding="async">
-          <img class="flavors__glass" data-f="preentreno" src="assets/img/batido-preentreno.webp" alt="Pre-entreno sabor fruit punch" width="732" height="801" loading="lazy" decoding="async">
-          <div class="flavors__info" aria-live="polite">
-            <p class="flavors__type">Proteína whey</p>
-            <p class="flavors__flavor">Chocolate</p>
-            <p class="flavors__warn" hidden></p>
+        <div class="flavors__stage" aria-hidden="true">
+          <p class="flavors__word"><span>Clásico</span></p>
+          <div class="flavors__splash"><img data-b="clasico" src="assets/img/vaso/salpicadura-clasico.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async" class=is-on><img data-b="vainilla" src="assets/img/vaso/salpicadura-vainilla.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"><img data-b="premium" src="assets/img/vaso/salpicadura-premium.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"><img data-b="volumen" src="assets/img/vaso/salpicadura-volumen.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"><img data-b="aminos" src="assets/img/vaso/salpicadura-aminos.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"><img data-b="creatina" src="assets/img/vaso/salpicadura-creatina.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"><img data-b="preentreno" src="assets/img/vaso/salpicadura-preentreno.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div>
+          <div class="vaso" id="vaso">
+            <img class="vaso__cup" src="assets/img/vaso/vaso.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">
+            <canvas class="vaso__spin" width="576" height="720"></canvas>
+            <img class="vaso__drink is-on" data-b="clasico" src="assets/img/vaso/bebida-clasico.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="vainilla" src="assets/img/vaso/bebida-vainilla.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="premium" src="assets/img/vaso/bebida-premium.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="volumen" src="assets/img/vaso/bebida-volumen.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="aminos" src="assets/img/vaso/bebida-aminos.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="creatina" src="assets/img/vaso/bebida-creatina.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><img class="vaso__drink" data-b="preentreno" src="assets/img/vaso/bebida-preentreno.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">
           </div>
+          <canvas class="flavors__powder"></canvas>
+        </div>
+
+        <div class="flavors__info">
+          <article class="ficha" role="tabpanel" id="panel-clasico" aria-labelledby="tab-clasico" tabindex="0">
+            <h3 class="ficha__name">Clásico<small>Chocolate</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="120">120</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="24">24</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="3">3</b> g</dd></div><div><dt>Grasa</dt><dd><b data-n="1,5">1,5</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Completar la proteína del día. Ayuda a mantener y desarrollar la masa muscular.</p>
+            <p class="ficha__p"><b>Cuándo</b> Después de entrenar o entre comidas.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Proteína whey, 30 g</b> Gold Standard 100% Whey de Optimum Nutrition</li><li><b>Agua fría, 300 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Azúcares 1 g. Sodio 130 mg.</p>
+              <p><b>Alérgenos:</b> Leche y soya. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-vainilla" aria-labelledby="tab-vainilla" tabindex="0" hidden>
+            <h3 class="ficha__name">Vainilla<small>Vainilla</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="120">120</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="24">24</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="2">2</b> g</dd></div><div><dt>Grasa</dt><dd><b data-n="2">2</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Completar la proteína del día con un sabor suave y cremoso.</p>
+            <p class="ficha__p"><b>Cuándo</b> Después de entrenar o entre comidas.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Proteína whey, 33 g</b> Nitro-Tech Whey Gold de MuscleTech</li><li><b>Agua fría, 300 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Azúcares 2 g. Sodio 120 mg.</p>
+              <p><b>Alérgenos:</b> Leche y soya. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-premium" aria-labelledby="tab-premium" tabindex="0" hidden>
+            <h3 class="ficha__name">Premium<small>Vainilla</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="110">110</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="25">25</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="2">2</b> g</dd></div><div><dt>Grasa</dt><dd><b data-n="0,5">0,5</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Quien busca un batido más ligero o siente pesada la proteína común.</p>
+            <p class="ficha__p"><b>Cuándo</b> Justo después de entrenar o en cualquier momento del día.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Proteína aislada e hidrolizada, 30 g</b> ISO 100 de Dymatize</li><li><b>Agua fría, 300 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Azúcares 1 g. Sodio 120 mg.</p>
+              <p><b>Alérgenos:</b> Leche y soya. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>Baja en lactosa, no libre de lactosa.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-volumen" aria-labelledby="tab-volumen" tabindex="0" hidden>
+            <h3 class="ficha__name">Volumen<small>Fresa</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="313">313</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="12,5">12,5</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="63">63</b> g</dd></div><div><dt>Grasa</dt><dd><b data-n="1,1">1,1</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Quien quiere subir de peso o le cuesta comer suficiente en el día.</p>
+            <p class="ficha__p"><b>Cuándo</b> Entre comidas o después de entrenar.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Ganador de peso, 84 g</b> Serious Mass de Optimum Nutrition</li><li><b>Agua fría, 350 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Azúcares 5 g. Sodio 60 mg. Creatina 0,75 g.</p>
+              <p><b>Alérgenos:</b> Leche, soya, huevo y trigo (gluten). Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>Alto en carbohidratos.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-aminos" aria-labelledby="tab-aminos" tabindex="0" hidden>
+            <h3 class="ficha__name">Aminos<small>Fruit punch</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="5">5</b> kcal</dd></div><div><dt>Aminoácidos</dt><dd><b data-n="10">10</b> g</dd></div><div><dt>Cafeína</dt><dd><b data-n="0">0</b> mg</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Tomar algo con sabor mientras entrenas. Sin azúcar y sin cafeína.</p>
+            <p class="ficha__p"><b>Cuándo</b> Durante o después del entrenamiento.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Aminoácidos (BCAA), 14,5 g</b> Amino X de BSN</li><li><b>Agua fría, 350 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Carbohidratos 1 g. Azúcares 0 g. Sodio 170 mg.</p>
+              <p><b>Alérgenos:</b> No contiene alérgenos principales. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-creatina" aria-labelledby="tab-creatina" tabindex="0" hidden>
+            <h3 class="ficha__name">Creatina<small>Sin sabor</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="0">0</b> kcal</dd></div><div><dt>Creatina</dt><dd><b data-n="5">5</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Pesas, CrossFit y entrenamientos cortos e intensos.</p>
+            <p class="ficha__p"><b>Cuándo</b> Todos los días, a cualquier hora. Lo importante es la constancia.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Creatina monohidratada, 5 g</b> Platinum 100% Creatine de MuscleTech</li><li><b>Agua fría, 250 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Carbohidratos 0 g. Azúcares 0 g.</p>
+              <p><b>Alérgenos:</b> No contiene alérgenos principales. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>Toma suficiente agua durante el día. No recomendado en embarazo o lactancia.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-clasico-creatina" aria-labelledby="tab-clasico-creatina" tabindex="0" hidden>
+            <h3 class="ficha__name">Clásico <em>+ Creatina</em><small>Chocolate</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="120">120</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="24">24</b> g</dd></div><div><dt>Creatina</dt><dd><b data-n="5">5</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="3">3</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Completar la proteína del día y rendir mejor en esfuerzos cortos e intensos.</p>
+            <p class="ficha__p"><b>Cuándo</b> Después de entrenar. La creatina funciona con constancia.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Proteína whey, 30 g</b> Gold Standard 100% Whey de Optimum Nutrition</li><li><b>Creatina monohidratada, 5 g</b> Platinum 100% Creatine de MuscleTech</li><li><b>Agua fría, 300 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Grasa 1,5 g. Azúcares 1 g. Sodio 130 mg.</p>
+              <p><b>Alérgenos:</b> Leche y soya. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>Toma suficiente agua durante el día. No recomendado en embarazo o lactancia.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-premium-creatina" aria-labelledby="tab-premium-creatina" tabindex="0" hidden>
+            <h3 class="ficha__name">Premium <em>+ Creatina</em><small>Vainilla</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="110">110</b> kcal</dd></div><div><dt>Proteína</dt><dd><b data-n="25">25</b> g</dd></div><div><dt>Creatina</dt><dd><b data-n="5">5</b> g</dd></div><div><dt>Carbohidratos</dt><dd><b data-n="2">2</b> g</dd></div></dl>
+            
+            <p class="ficha__p"><b>Ideal para</b> Proteína ligera y baja en lactosa, con creatina para esfuerzos cortos e intensos.</p>
+            <p class="ficha__p"><b>Cuándo</b> Después de entrenar. La creatina funciona con constancia.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Proteína aislada e hidrolizada, 30 g</b> ISO 100 de Dymatize</li><li><b>Creatina monohidratada, 5 g</b> Platinum 100% Creatine de MuscleTech</li><li><b>Agua fría, 300 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Grasa 0,5 g. Azúcares 1 g. Sodio 120 mg.</p>
+              <p><b>Alérgenos:</b> Leche y soya. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>Baja en lactosa, no libre de lactosa.</li><li>Toma suficiente agua durante el día. No recomendado en embarazo o lactancia.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-preentreno" aria-labelledby="tab-preentreno" tabindex="0" hidden>
+            <h3 class="ficha__name">Pre-entreno<small>Fruit punch</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="5">5</b> kcal</dd></div><div><dt>Cafeína</dt><dd><b data-n="200">200</b> mg</dd></div><div><dt>Beta-alanina</dt><dd><b data-n="2">2</b> g</dd></div></dl>
+            <p class="ficha__warn">Contiene cafeína. Solo mayores de 18. Máximo 1 al día.</p>
+            <p class="ficha__p"><b>Ideal para</b> Arrancar con energía antes de pesas, CrossFit o cardio intenso.</p>
+            <p class="ficha__p"><b>Cuándo</b> 20 a 30 minutos antes de entrenar. Evítalo en la noche si te cuesta dormir.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Pre-entreno, 1 medida (~9 g)</b> C4 Original de Cellucor</li><li><b>Agua fría, 200 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Carbohidratos menos de 1 g. Azúcares 0 g.</p>
+              <p><b>Alérgenos:</b> No contiene alérgenos principales. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>No apto para menores de 18, embarazadas, lactantes, personas sensibles a la cafeína, con hipertensión o problemas cardíacos.</li><li>Máximo 1 al día. No combinar con café ni bebidas energéticas.</li><li>El cosquilleo en la piel es normal (beta-alanina) y pasa solo.</li></ul>
+            </details>
+          </article>
+          <article class="ficha" role="tabpanel" id="panel-preentreno-creatina" aria-labelledby="tab-preentreno-creatina" tabindex="0" hidden>
+            <h3 class="ficha__name">Pre-entreno <em>+ Creatina</em><small>Fruit punch</small></h3>
+            <dl class="ficha__stats"><div><dt>Calorías</dt><dd><b data-n="5">5</b> kcal</dd></div><div><dt>Cafeína</dt><dd><b data-n="200">200</b> mg</dd></div><div><dt>Beta-alanina</dt><dd><b data-n="2">2</b> g</dd></div><div><dt>Creatina</dt><dd><b data-n="5">5</b> g</dd></div></dl>
+            <p class="ficha__warn">Contiene cafeína. Solo mayores de 18. Máximo 1 al día.</p>
+            <p class="ficha__p"><b>Ideal para</b> Arrancar con energía y rendir mejor en esfuerzos cortos e intensos.</p>
+            <p class="ficha__p"><b>Cuándo</b> 20 a 30 minutos antes de entrenar.</p>
+            <details class="ficha__more">
+              <summary>Ingredientes y alérgenos</summary>
+              <ul><li><b>Pre-entreno, 1 medida (~9 g)</b> C4 Original de Cellucor</li><li><b>Creatina monohidratada, 5 g</b> Platinum 100% Creatine de MuscleTech</li><li><b>Agua fría, 250 ml</b> Se mezcla frente a ti</li></ul>
+              <p>Carbohidratos menos de 1 g. Azúcares 0 g.</p>
+              <p><b>Alérgenos:</b> No contiene alérgenos principales. Equipo compartido: puede contener trazas de leche, soya, huevo y trigo.</p>
+              <ul class="ficha__av"><li>No apto para menores de 18, embarazadas, lactantes, personas sensibles a la cafeína, con hipertensión o problemas cardíacos.</li><li>Máximo 1 al día. No combinar con café ni bebidas energéticas.</li><li>El cosquilleo en la piel es normal (beta-alanina). Toma suficiente agua durante el día. No recomendado en embarazo o lactancia.</li></ul>
+            </details>
+          </article>
         </div>
       </div>
+      <p class="flavors__legal">Valores por vaso. Suplemento dietario: no reemplaza una alimentación balanceada y no sirve para el diagnóstico, tratamiento, cura o prevención de ninguna enfermedad.</p>
     </section>
 
     <!-- DÓNDE -->
@@ -224,15 +387,44 @@
     <!-- GIMNASIOS -->
     <section class="gyms" id="gimnasios" aria-labelledby="gyms-title">
       <div class="gyms__intro">
-        <h2 class="gyms__title" id="gyms-title">Tú pones el espacio. Nosotros, todo lo demás.</h2>
-        <p class="gyms__lead">Instalamos la máquina en tu gimnasio, oficina, universidad o centro comercial, y nos encargamos de que funcione todos los días. Tú no operas nada.</p>
+        <h2 class="gyms__title" id="gyms-title">Tres formas de tener la máquina</h2>
+        <p class="gyms__lead">Para gimnasios, oficinas, universidades y centros comerciales. Tú decides quién la opera y cómo ganas con ella.</p>
       </div>
 
-      <ul class="gyms__list">
-        <li><b>La llevamos</b> <span>Del camión a tu sede, desempacada y ubicada.</span></li>
-        <li><b>La conectamos</b> <span>Solo necesita un enchufe y wifi.</span></li>
-        <li><b>La cargamos</b> <span>Recargamos proteína, vasos e insumos.</span></li>
-        <li><b>La limpiamos</b> <span>Mantenimiento periódico para que cada batido salga como debe.</span></li>
+      <ul class="modelos">
+        <li class="modelo is-open">
+          <h3><button type="button" class="modelo__btn" aria-expanded="true" aria-controls="modelo-directa"><b>Operación directa</b><span>Tú pones el espacio. Nosotros, todo lo demás.</span></button></h3>
+          <div class="modelo__body" id="modelo-directa"><div>
+            <div class="modelo__cols">
+              <div><h4>Nosotros ponemos</h4><ul><li>Instalación y mantenimiento</li><li>Reposición de producto y control de calidad</li><li>Aseo y presentación del equipo</li><li>Pagos y soporte a quien compra</li></ul></div>
+              <div><h4>Tú pones</h4><p>El espacio y un enchufe con wifi.</p></div>
+              <div><h4>Cómo ganas</h4><p class="modelo__gana">Un porcentaje de las ventas, o un arriendo fijo mensual que no depende de cuánto se venda.</p></div>
+            </div>
+            <p class="modelo__foot"><span>La opción para no ocuparte de nada.</span><a class="btn btn--ink" href="#contacto" data-modelo="Operación directa">Me interesa este modelo</a></p>
+          </div></div>
+        </li>
+        <li class="modelo">
+          <h3><button type="button" class="modelo__btn" aria-expanded="false" aria-controls="modelo-suscripcion"><b>Suscripción</b><span>Tú la operas y te quedas con las ventas.</span></button></h3>
+          <div class="modelo__body" id="modelo-suscripcion"><div>
+            <div class="modelo__cols">
+              <div><h4>Nosotros ponemos</h4><ul><li>La máquina, instalada y con mantenimiento</li><li>Actualizaciones de software</li><li>Panel de ventas y reportes</li><li>Capacitación para tu equipo</li></ul></div>
+              <div><h4>Tú pones</h4><p>La operación del día a día. Eliges los productos y el precio.</p></div>
+              <div><h4>Cómo ganas</h4><p class="modelo__gana">El 100 % de las ventas. Pagas una tarifa fija por el equipo y su mantenimiento.</p></div>
+            </div>
+            <p class="modelo__foot"><span>Para gimnasios y universidades con personal en el sitio.</span><a class="btn btn--ink" href="#contacto" data-modelo="Suscripción">Me interesa este modelo</a></p>
+          </div></div>
+        </li>
+        <li class="modelo">
+          <h3><button type="button" class="modelo__btn" aria-expanded="false" aria-controls="modelo-publicidad"><b>Espacio publicitario</b><span>La pantalla también vende tu marca.</span></button></h3>
+          <div class="modelo__body" id="modelo-publicidad"><div>
+            <div class="modelo__cols">
+              <div><h4>Nosotros ponemos</h4><ul><li>Pantalla digital en el frente de la máquina</li><li>Contenido rotativo, actualizado a distancia</li></ul></div>
+              <div><h4>Tú pones</h4><p>Los anuncios: tus promociones y eventos, locales aliados o marcas fitness.</p></div>
+              <div><h4>Cómo ganas</h4><p class="modelo__gana">Promocionas lo tuyo o vendes el espacio a otras marcas.</p></div>
+            </div>
+            <p class="modelo__foot"><span>Se ve en cada compra, frente a quienes entrenan en tu espacio.</span><a class="btn btn--ink" href="#contacto" data-modelo="Espacio publicitario">Me interesa este modelo</a></p>
+          </div></div>
+        </li>
       </ul>
 
       <figure class="gyms__render">
@@ -247,11 +439,15 @@
       <div class="faq__list">
         <details>
           <summary>¿Qué necesita mi gimnasio para tener la máquina?</summary>
-          <p>Un espacio para ubicarla, un enchufe y conexión wifi. Nosotros la llevamos, la instalamos, la cargamos y la limpiamos. Tú no operas nada.</p>
+          <p>Un espacio para ubicarla, un enchufe y conexión wifi. Nosotros la llevamos y la instalamos.</p>
         </details>
         <details>
           <summary>¿Quién se encarga del mantenimiento y de recargarla?</summary>
-          <p>Nosotros. La limpiamos periódicamente y recargamos proteína, vasos e insumos para que cada batido salga fresco.</p>
+          <p>El mantenimiento técnico siempre va por nuestra cuenta. En operación directa también la recargamos y la limpiamos. En suscripción, tu equipo hace la operación básica y nosotros lo capacitamos.</p>
+        </details>
+        <details>
+          <summary>¿Qué gana mi gimnasio?</summary>
+          <p>Depende del modelo. En operación directa recibes un porcentaje de las ventas o un arriendo fijo mensual. En suscripción te quedas con el 100 % de las ventas y pagas una tarifa fija. Con el espacio publicitario promocionas tu marca o vendes la pauta a otras.</p>
         </details>
         <details>
           <summary>¿Cómo se paga un batido?</summary>
@@ -259,7 +455,11 @@
         </details>
         <details>
           <summary>¿Qué se puede pedir en la máquina?</summary>
-          <p>Siete opciones: Clásico (whey de chocolate), Vainilla (whey de vainilla), Premium (proteína ISO de vainilla), Volumen (proteína de volumen de fresa), Aminos (fruit punch), Creatina (sin sabor) y Pre-entreno (fruit punch, contiene cafeína, solo para mayores de 18).</p>
+          <p>Diez opciones: Clásico (whey de chocolate), Vainilla (whey), Premium (proteína aislada de vainilla), Volumen (ganador de peso de fresa), Aminos (fruit punch), Creatina (sin sabor), Pre-entreno (fruit punch, con cafeína, solo para mayores de 18) y tres combos con creatina: Clásico, Premium y Pre-entreno. Todas se preparan con agua fría.</p>
+        </details>
+        <details>
+          <summary>Tengo alergias, ¿qué debo revisar?</summary>
+          <p>Clásico, Vainilla y Premium contienen leche y soya. Volumen contiene leche, soya, huevo y trigo. Todas las bebidas se preparan en el mismo equipo, así que cualquiera puede tener trazas de leche, soya, huevo y trigo.</p>
         </details>
         <details>
           <summary>¿Solo para gimnasios?</summary>
@@ -299,6 +499,15 @@
           <input id="espacio" name="espacio" type="text" placeholder="Nombre y barrio">
         </div>
         <div class="form__row form__row--full">
+          <label for="modelo">Modelo que te interesa</label>
+          <select id="modelo" name="modelo">
+            <option value="">Todavía no lo sé</option>
+            <option>Operación directa</option>
+            <option>Suscripción</option>
+            <option>Espacio publicitario</option>
+          </select>
+        </div>
+        <div class="form__row form__row--full">
           <label for="razon">Mensaje</label>
           <textarea id="razon" name="razon" rows="4" required></textarea>
         </div>
@@ -326,9 +535,10 @@
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="assets/js/gsap.min.js?v=4" defer></script>
-  <script src="assets/js/ScrollTrigger.min.js?v=4" defer></script>
-  <script src="assets/js/lenis.min.js?v=4" defer></script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/gsap.min.js?v=7" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js?v=7" defer></script>
+  <script src="assets/js/lenis.min.js?v=7" defer></script>
+  <script src="assets/js/gl3d.js?v=7" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>
